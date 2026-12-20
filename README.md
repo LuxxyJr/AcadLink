@@ -128,7 +128,7 @@ cd AcadLink
 
 ### 2. Install dependencies
 ```bash
-npm install --legacy-peer-deps
+npm install
 ```
 
 ### 3. Run the development server
