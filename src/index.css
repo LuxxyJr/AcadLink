@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-headline: "Syne", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-primary: #005C55;
+  --color-primary-hover: #0F766E;
+  --color-secondary: #B80938;
+  --color-secondary-container: #FFDADB;
+  --color-on-secondary-container: #67001B;
+  --color-success: #15803D;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning: #B45309;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+
+  --color-canvas: #F4F7F9;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #F1F4F3;
+  --color-surface-mid: #EBEFED;
+  --color-surface-high: #E5E9E7;
+  --color-surface-variant: #D9E5E2;
+  --color-ink: #181C1C;
+  --color-ink-muted: #3E4947;
+  --color-outline: #6E7977;
+  --color-outline-variant: #BDC9C6;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  input[type="range"] {
+    accent-color: #005C55;
+  }
+}

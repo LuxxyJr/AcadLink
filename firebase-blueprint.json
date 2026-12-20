@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user role and profile linkage.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "faculty"]
+        },
+        "linkedEntityId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated private PII (email) for authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "StudentPersonalProfile": {
+      "title": "StudentPersonalProfile",
+      "description": "Student personal academic profile, research interests, and ranked guide preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "cgpa": {
+          "type": "number"
+        },
+        "domainGroup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "interests": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "interestKeywords": {
+          "type": "array"
+        },
+        "choices": {
+          "type": "array"
+        },
+        "linkedStudentId": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "cgpa",
+        "domainGroup",
+        "interests",
+        "interestKeywords",
+        "choices",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FacultyPersonalProfile": {
+      "title": "FacultyPersonalProfile",
+      "description": "Faculty advisor personal profile, expertise areas, and maximum advisee capacity.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "domainGroup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "expertise": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "keywords": {
+          "type": "array"
+        },
+        "maxCapacity": {
+          "type": "number"
+        },
+        "linkedFacultyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "domainGroup",
+        "expertise",
+        "keywords",
+        "maxCapacity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CohortSettings": {
+      "title": "CohortSettings",
+      "description": "Coordinator-managed allocation weights and overrides.",
+      "type": "object",
+      "properties": {
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "interestWeight": {
+          "type": "number"
+        },
+        "preferenceWeight": {
+          "type": "number"
+        },
+        "balanceWeight": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "updatedBy",
+        "interestWeight",
+        "preferenceWeight",
+        "balanceWeight",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Allocation feedback and coordinator audit reviews.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["student", "faculty", "coordinator"]
+        },
+        "rating": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Match Quality",
+            "Workload Balance",
+            "Preference Accuracy",
+            "Coordinator Audit",
+            "General Feedback"
+          ]
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "reviewed", "resolved"]
+        },
+        "coordinatorNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorUid",
+        "authorName",
+        "authorRole",
+        "rating",
+        "category",
+        "comment",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User role registration document."
+    },
+    "/users/{userId}/private/contact": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII contact document isolated per user."
+    },
+    "/studentProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/StudentPersonalProfile" },
+      "description": "Personal student profile and ranked advisor preferences."
+    },
+    "/facultyProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/FacultyPersonalProfile" },
+      "description": "Personal faculty advisor profile and advisee capacity settings."
+    },
+    "/cohortSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/CohortSettings" },
+      "description": "Coordinator fairness weight configuration."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Role-verified feedback and coordinator audit reviews."
+    }
+  }
+}
